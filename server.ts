@@ -1,10 +1,10 @@
-require('dotenv').config();
-const express = require('express');
-const helmet = require('helmet');
-const cors = require('cors');
-const rateLimit = require('express-rate-limit');
-const connectDB = require('./config/db');
-const authRoutes = require('./routes/authRoutes');
+import 'dotenv/config';
+import express, { Request, Response, NextFunction } from 'express';
+import helmet from 'helmet';
+import cors from 'cors';
+import rateLimit from 'express-rate-limit';
+import connectDB from './config/db';
+import authRoutes from './Auth/auth.routes';
 
 const app = express();
 
@@ -23,15 +23,15 @@ app.use('/api', limiter);
 
 app.use('/api/auth', authRoutes);
 
-app.get('/health', (req, res) => {
+app.get('/health', (req: Request, res: Response) => {
   res.json({ status: 'ok' });
 });
 
-app.use('/test', (req, res) => {
+app.use('/test', (req: Request, res: Response) => {
   res.json({ message: 'Test endpoint' });
 });
 
-app.use((err, req, res, next) => {
+app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
   console.error(err.stack);
   res.status(500).json({ message: 'Something went wrong!' });
 });
