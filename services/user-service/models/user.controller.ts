@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import User from './user.model';
 
-interface AuthRequest extends Request {
+export interface AuthRequest extends Request {
   user?: {
     id: string;
   };
@@ -15,7 +15,7 @@ export const getMe = async (req: AuthRequest, res: Response): Promise<void> => {
       return;
     }
     res.json(user);
-  } catch (error) {
+  } catch (_error) {
     res.status(500).json({ message: 'Server error' });
   }
 };
@@ -34,7 +34,7 @@ export const updateMe = async (req: AuthRequest, res: Response): Promise<void> =
       return;
     }
     res.json(user);
-  } catch (error) {
+  } catch (_error) {
     res.status(500).json({ message: 'Server error' });
   }
 };

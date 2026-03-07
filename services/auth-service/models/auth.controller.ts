@@ -26,7 +26,7 @@ export const register = async (req: Request, res: Response): Promise<void> => {
         email: user.email
       }
     });
-  } catch (error) {
+  } catch (_error) {
     res.status(500).json({ message: 'Server error' });
   }
 };
@@ -54,7 +54,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
         email: user.email
       }
     });
-  } catch (error) {
+  } catch (_error) {
     res.status(500).json({ message: 'Server error' });
   }
 };

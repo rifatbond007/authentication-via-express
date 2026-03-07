@@ -43,12 +43,12 @@ export const protect = async (
 
       req.user = { id: user._id.toString() };
       next();
-    } catch (error) {
+    } catch (_error) {
       res.status(401).json({
         message: 'Not authorized, token invalid'
       });
     }
-  } catch (error) {
+  } catch (_error) {
     res.status(500).json({
       message: 'Server error'
     });
